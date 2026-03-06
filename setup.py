@@ -1,30 +1,21 @@
 from setuptools import setup, find_packages
-import os
-
-# Read the contents of README file
-with open(os.path.join(os.path.dirname(__file__), "README.md"), encoding="utf-8") as f:
-    long_description = f.read()
-
-# Read version from __init__.py
-with open(os.path.join(os.path.dirname(__file__), "openalgo", "__init__.py"), encoding="utf-8") as f:
-    for line in f:
-        if line.startswith("__version__"):
-            version = line.split("=")[1].strip().strip('"').strip("'")
-            break
 
 setup(
     name="openalgo",
-    version=version,
-    description="Python library for algorithmic trading with OpenAlgo - Accounts, Orders, Strategy Management and Market Data APIs",
-    long_description=long_description,
+    version="1.0.46",
+    author="Rajandran R",
+    author_email="rajandran@openalgo.in",
+    description="A Python library for interacting with OpenAlgo's trading APIs with high-performance technical indicators",
+    long_description=open('README.md', encoding='utf-8').read(),
     long_description_content_type="text/markdown",
-    author="OpenAlgo",
-    author_email="support@openalgo.in",
-    url="https://docs.openalgo.in",
+    url="https://openalgo.in",
     packages=find_packages(),
     install_requires=[
-        "requests>=2.25.0",
-        "pandas>=1.2.0"
+        "httpx>=0.23.0",
+        "pandas>=1.2.0",
+        "websocket-client>=1.8.0",
+        "numpy>=2.0.0",
+        "numba>=0.63.0b1"
     ],
     classifiers=[
         "Development Status :: 5 - Production/Stable",
@@ -39,6 +30,8 @@ setup(
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
         "Topic :: Office/Business :: Financial :: Investment",
         "Topic :: Software Development :: Libraries :: Python Modules",
     ],
@@ -47,12 +40,25 @@ setup(
         "trading",
         "algorithmic-trading",
         "finance",
+        "websocket",
+        "market-data",
+        "real-time", 
         "stock-market",
         "api-wrapper",
         "openalgo",
         "market-data",
         "trading-api",
-        "stock-trading"
+        "stock-trading",
+        "technical-analysis",
+        "indicators",
+        "rsi",
+        "macd",
+        "sma",
+        "ema",
+        "bollinger-bands",
+        "supertrend",
+        "atr",
+        "volume-analysis"
     ],
     project_urls={
         "Documentation": "https://docs.openalgo.in",
